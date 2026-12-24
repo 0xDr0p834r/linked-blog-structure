@@ -68,7 +68,7 @@ A `DESIGN.md` file lives at the repo root. It encodes a Vercel-inspired design s
 
 ## SEO Policy
 
-**This blog is intentionally not indexed by search engines until further notice.**
+**This blog is intentionally not indexed by search engines until further notice.** It is enforced by `dangerouslySetAllPagesToNoIndex` / `NoFollow` in `next-seo.config.ts` and an `X-Robots-Tag: noindex, nofollow` header in `next.config.js` (Kyle, 2026-12-24). Remove both when he decides to go public.
 
 - Do not add a `sitemap.xml` route
 - Do not add `robots.txt` with `Allow` rules

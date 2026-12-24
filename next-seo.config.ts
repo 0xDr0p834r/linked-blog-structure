@@ -7,6 +7,9 @@ const config: DefaultSeoProps = {
   titleTemplate: "%s | Kyle",
   defaultTitle: "Tech, Cyber and Code by Kyle",
   description,
+  // Kyle (2026-12-24): keep the blog out of search until he says it is ready.
+  dangerouslySetAllPagesToNoIndex: true,
+  dangerouslySetAllPagesToNoFollow: true,
 
   openGraph: {
     type: "website",
