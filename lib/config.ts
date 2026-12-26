@@ -12,6 +12,7 @@ export const BLOG_CONFIG = {
     { name: "Blog", href: "/blog" },
     { name: "Projects", href: "https://projects.kyleho.net" },
     { name: "Resources", href: "/resources" },
+    { name: "Resume", href: "https://cv.kyleho.net" },
   ],
   footerLinks: [
     { name: "GitHub", href: "https://github.com/kylewtho" },
