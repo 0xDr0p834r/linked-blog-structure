@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { getFilesRecursively } from "./modules/find-files-recusively.mjs";
 import removeMd from "remove-markdown";
 import { BLOG_CONFIG } from "./config";
+import { truncate } from "./truncate";
 
 const COMMON_MD_DIR = process.env.COMMON_MD_DIR || "./common_md";
 const MD_ASSET_DIR = process.env.MD_ASSET_DIR || "./public/md_assets";
@@ -46,7 +47,7 @@ export function getMDExcerpt(markdown: string, length = 500) {
     stripListLeaders: false,
     gfm: true,
   }) as string;
-  return text.slice(0, length).trim();
+  return truncate(text, length);
 }
 
 export function getPostBySlug(slug: string, fields: string[] = []) {

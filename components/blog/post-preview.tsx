@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type Author from "../../interfaces/author";
 import PostMeta from "./post-meta";
+import { truncate } from "../../lib/truncate";
 
 type Props = {
   title: string;
@@ -32,7 +33,8 @@ const PostPreview = ({
           </h2>
         </header>
         <div className="text-lg text-gray-600 dark:text-gray-400 mb-4 text-ellipsis">
-          {excerpt.slice(0, 500)}
+          {/* one over 500 leaves room for the "…" that getMDExcerpt adds */}
+          {truncate(excerpt, 501)}
         </div>
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-3">
