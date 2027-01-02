@@ -1,6 +1,7 @@
 import { getAllPosts } from "../../lib/api";
 import PostPreview from "../../components/blog/post-preview";
 import PopularPosts from "../../components/blog/popular-posts";
+import { MiniProfileSlot } from "../../components/misc/mini-profile";
 import { NextSeo } from "next-seo";
 import { BLOG_CONFIG } from "../../lib/config";
 import Link from "next/link";
@@ -49,6 +50,7 @@ export default function TagPage({ tag, posts }: Props) {
                 ))}
               </div>
               <aside className="kh-side relative mt-12 lg:mt-0 lg:w-72 lg:ml-20 shrink-0">
+                <MiniProfileSlot />
                 <PopularPosts />
               </aside>
             </div>

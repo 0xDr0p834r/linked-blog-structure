@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 import Search from "./search";
+import KhMark from "./kh-mark";
 import Transition from "../utils/transitions";
 import { BLOG_CONFIG } from "../../lib/config";
 
@@ -80,8 +81,9 @@ const Header = () => {
           <div className="shrink-0 mr-4">
             {/* Logo */}
             <Link href="/" className="block" aria-label={BLOG_CONFIG.title}>
+              <KhMark />
               <Image
-                className="w-8 h-8"
+                className="w-8 h-8 kh-logo"
                 src="/assets/logo.png"
                 width={32}
                 height={32}

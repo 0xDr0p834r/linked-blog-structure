@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import PostPreview from "./post-preview";
 import PopularPosts from "./popular-posts";
+import { MiniProfileSlot } from "../misc/mini-profile";
 import type PostType from "../../interfaces/post";
 
 const POSTS_PER_PAGE = 10;
@@ -132,6 +133,7 @@ function PostList({ posts }: Props) {
 
             {/* Popular Posts Sidebar */}
             <aside className="kh-side relative mt-12 lg:mt-0 lg:w-72 lg:ml-20 shrink-0">
+              <MiniProfileSlot />
               <PopularPosts />
             </aside>
           </div>

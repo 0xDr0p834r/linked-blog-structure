@@ -10,24 +10,28 @@ html[data-look="8bit"] .kh-only{display:block}
   html[data-look="8bit"] .kh-shell>main{width:100%;max-width:1152px;margin:0 auto}
   html[data-look="8bit"] .kh-theme{display:none} /* light/dark has no meaning in the night sky */
 
-  /* ---------- profile header: full on the front pages, small on reading pages ---------- */
-  html[data-look="8bit"] .kh-top{padding-top:calc(4rem + 22px)}
-  @media (min-width:768px){html[data-look="8bit"] .kh-top{padding-top:calc(5rem + 22px)}}
-  html[data-look="8bit"] .kh-compact .kh-top .kh{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;min-height:0}
-  html[data-look="8bit"] .kh-compact .kh-top .kh:not(:has(.kh-sc)){min-height:112px}
-  html[data-look="8bit"] .kh-compact .kh :is(.kh-sc,.kh-art,#scene){flex:none}
-  html[data-look="8bit"] .kh-compact .kh #nm{font-size:32px}
-  html[data-look="8bit"] .kh-compact .kh :is(.kh-mood,.kh-bub,.kh-hwrap,.kh-ward,.kh-quote,[data-kh-links]){display:none}
-
-  /* the header is above, so the pages don't need their own room for the top bar */
-  html[data-look="8bit"] .kh-shell main>section>div>div:first-child{padding-top:2.5rem;padding-bottom:2.5rem}
-  html[data-look="8bit"] .kh-shell main>div>div:first-child{padding-top:2.5rem;padding-bottom:2.5rem}
+  /* ---------- the small profile card above Popular Posts: avatar and name only ---------- */
+  html[data-look="8bit"] .kh-me{margin-bottom:24px}
+  html[data-look="8bit"] .kh-me:empty{display:none}
+  html[data-look="8bit"] .kh-me .kh{grid-template-columns:minmax(0,1fr);gap:10px;text-align:center}
+  html[data-look="8bit"] .kh-me .kh :is(.kh-sc,.kh-art,#scene){flex:none}
+  html[data-look="8bit"] .kh-me .kh .kh-sc{max-width:200px}
+  html[data-look="8bit"] .kh-me .pxbox{border:3px solid var(--line);border-radius:4px}
+  html[data-look="8bit"] .kh-me svg{display:block}
+  html[data-look="8bit"] .kh-me .kh #nm{margin:0;font:700 28px/1.1 var(--px);color:var(--ink)}
+  html[data-look="8bit"] .kh-me .kh :is(.kh-tr,.kh-mood,.kh-bub,.kh-hwrap,.kh-ward){display:none}
 
   /* ---------- top bar, menus and search ---------- */
   html[data-look="8bit"] .kh-header{background:rgba(10,21,48,.94);border-bottom:3px solid var(--line);box-shadow:0 3px 0 #050b1c}
   html[data-look="8bit"] .kh-header :is(h2,nav a){font-family:var(--px);letter-spacing:0}
   html[data-look="8bit"] .kh-header a:hover{color:var(--leg)}
   html[data-look="8bit"] .kh-header img{filter:drop-shadow(0 0 4px rgba(94,242,255,.6))}
+  /* the logo: a grey koala wizard (the original stays until he has loaded) */
+  html[data-look="8bit"] .kh-mark{position:relative;width:46px;height:46px}
+  html[data-look="8bit"] .kh-mark:empty{display:none}
+  html[data-look="8bit"] .kh-mark>span:first-child{display:block;filter:drop-shadow(0 0 4px rgba(94,242,255,.6))}
+  html[data-look="8bit"] .kh-mark>span:first-child svg{display:block;width:46px;height:46px;overflow:hidden;shape-rendering:crispEdges}
+  html[data-look="8bit"] .kh-mark:not(:empty)+.kh-logo{display:none}
   html[data-look="8bit"] .kh-header input[type="search"]{background:var(--s2);color:var(--ink);border:3px solid var(--line);border-radius:4px}
   html[data-look="8bit"] .kh-header [class*="bg-white/95"]{background:rgba(10,21,48,.97)}
 
@@ -104,6 +108,7 @@ html[data-look="8bit"] .kh-only{display:block}
 
 @media screen and (prefers-reduced-motion:no-preference){
   html[data-look="8bit"] .kh-shell main .h1::after{animation:khblog-hop 1.4s steps(2) infinite}
+  html[data-look="8bit"] .kh-mark>span:first-child{animation:khblog-hop 1.4s steps(2) infinite}
 }
 @media (prefers-reduced-motion:reduce){html[data-look="8bit"] article{translate:none!important}}
 @keyframes khblog-hop{50%{transform:translateY(-3px)}}

@@ -4,6 +4,7 @@ import Backlinks from "../misc/backlinks";
 import PostBody from "./post-body";
 import PostMeta from "./post-meta";
 import PopularPosts from "./popular-posts";
+import { MiniProfileSlot } from "../misc/mini-profile";
 import Toc from "./toc";
 import type { TocItem } from "../../lib/markdown-to-html";
 
@@ -97,6 +98,7 @@ function PostSingle({
               <hr className="my-10 border border-dashed lg:hidden" />
               <aside className="kh-side relative lg:block lg:w-72 lg:ml-20 shrink-0">
                 {toc && toc.length > 0 && <Toc items={toc} />}
+                <MiniProfileSlot />
                 {hasBacklinks ? (
                   <div>
                     <h4 className="text-lg font-semibold leading-snug tracking-tight mb-4">
