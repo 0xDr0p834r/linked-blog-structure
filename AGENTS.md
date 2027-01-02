@@ -66,6 +66,12 @@ A `DESIGN.md` file lives at the repo root. It encodes a Vercel-inspired design s
 
 ---
 
+## 8-bit theme
+
+The blog has two looks: the 8-bit one (default) and the original simple one, switched by a wandering koala. The design rules live in `AGENTS.md` in the `personal-tools` repo (section "Public-site theme"). The shared files are served from `projects.kyleho.net/kh/` through a rewrite in `next.config.js`, so never copy them here; this repo keeps only its skin (`public/kh-blog/blog.css`) and favicon (`public/kh/favicon.svg`, lime frame, quill). Style only: never change content for a look, and keep every 8-bit rule scoped to `html[data-look="8bit"]` or a `kh-` class. Test with `?look=8bit` or `?look=min`.
+
+---
+
 ## SEO Policy
 
 **This blog is intentionally not indexed by search engines until further notice.** It is enforced by `dangerouslySetAllPagesToNoIndex` / `NoFollow` in `next-seo.config.ts` and an `X-Robots-Tag: noindex, nofollow` header in `next.config.js` (Kyle, 2026-12-24). Remove both when he decides to go public.

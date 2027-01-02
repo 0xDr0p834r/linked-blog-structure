@@ -131,7 +131,7 @@ function PostList({ posts }: Props) {
             </div>
 
             {/* Popular Posts Sidebar */}
-            <aside className="relative mt-12 lg:mt-0 lg:w-72 lg:ml-20 shrink-0">
+            <aside className="kh-side relative mt-12 lg:mt-0 lg:w-72 lg:ml-20 shrink-0">
               <PopularPosts />
             </aside>
           </div>

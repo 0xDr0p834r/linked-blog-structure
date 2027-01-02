@@ -51,7 +51,7 @@ const PostBody = ({ content }: Props) => {
   return (
     <div
       ref={bodyRef}
-      className={markdownStyles["markdown-body"]}
+      className={`kh-md ${markdownStyles["markdown-body"]}`}
       dangerouslySetInnerHTML={{ __html: content }}
     />
   );

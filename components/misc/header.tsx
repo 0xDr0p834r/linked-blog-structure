@@ -72,7 +72,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed w-full z-30 md:bg-white/90 dark:md:bg-zinc-900/90 transition duration-300 ease-in-out ${!top && "bg-white dark:bg-zinc-900 backdrop-blur-sm shadow-border"}`}
+      className={`kh-header fixed w-full z-30 md:bg-white/90 dark:md:bg-zinc-900/90 transition duration-300 ease-in-out ${!top && "bg-white dark:bg-zinc-900 backdrop-blur-sm shadow-border"}`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -168,7 +168,7 @@ const Header = () => {
                         </Link>
                       </li>
                     ))}
-                    <li className="border-t border-gray-200 dark:border-zinc-700 mt-2 pt-2">
+                    <li className="kh-theme border-t border-gray-200 dark:border-zinc-700 mt-2 pt-2">
                       <button
                         type="button"
                         onClick={toggleDark}
@@ -236,7 +236,7 @@ const Header = () => {
             </li>
 
             {/* Dark mode toggle (desktop only) */}
-            <li className="hidden md:flex">
+            <li className="kh-theme hidden md:flex">
               <button
                 type="button"
                 className="w-8 h-8 my-auto mx-1 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200 transition"

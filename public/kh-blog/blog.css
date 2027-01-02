@@ -1,0 +1,115 @@
+/* Blog skin for the 8-bit look. Styles only: the words and page structure are the same in both looks.
+   The shared theme (header, sky, switch, effects) comes from /kh/, served by projects.kyleho.net. */
+
+/* in case the shared stylesheet is slow or missing, never show the extras in the simple look */
+.kh-only{display:none}
+html[data-look="8bit"] .kh-only{display:block}
+
+@media screen{
+  html[data-look="8bit"] .kh-shell{background:transparent;color:var(--ink);font-family:var(--rd)}
+  html[data-look="8bit"] .kh-shell>main{width:100%;max-width:1152px;margin:0 auto}
+  html[data-look="8bit"] .kh-theme{display:none} /* light/dark has no meaning in the night sky */
+
+  /* ---------- profile header: full on the front pages, small on reading pages ---------- */
+  html[data-look="8bit"] .kh-top{padding-top:calc(4rem + 22px)}
+  @media (min-width:768px){html[data-look="8bit"] .kh-top{padding-top:calc(5rem + 22px)}}
+  html[data-look="8bit"] .kh-compact .kh-top .kh{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;min-height:0}
+  html[data-look="8bit"] .kh-compact .kh-top .kh:not(:has(.kh-sc)){min-height:112px}
+  html[data-look="8bit"] .kh-compact .kh :is(.kh-sc,.kh-art,#scene){flex:none}
+  html[data-look="8bit"] .kh-compact .kh #nm{font-size:32px}
+  html[data-look="8bit"] .kh-compact .kh :is(.kh-mood,.kh-bub,.kh-hwrap,.kh-ward,.kh-quote,[data-kh-links]){display:none}
+
+  /* the header is above, so the pages don't need their own room for the top bar */
+  html[data-look="8bit"] .kh-shell main>section>div>div:first-child{padding-top:2.5rem;padding-bottom:2.5rem}
+  html[data-look="8bit"] .kh-shell main>div>div:first-child{padding-top:2.5rem;padding-bottom:2.5rem}
+
+  /* ---------- top bar, menus and search ---------- */
+  html[data-look="8bit"] .kh-header{background:rgba(10,21,48,.94);border-bottom:3px solid var(--line);box-shadow:0 3px 0 #050b1c}
+  html[data-look="8bit"] .kh-header :is(h2,nav a){font-family:var(--px);letter-spacing:0}
+  html[data-look="8bit"] .kh-header a:hover{color:var(--leg)}
+  html[data-look="8bit"] .kh-header img{filter:drop-shadow(0 0 4px rgba(94,242,255,.6))}
+  html[data-look="8bit"] .kh-header input[type="search"]{background:var(--s2);color:var(--ink);border:3px solid var(--line);border-radius:4px}
+  html[data-look="8bit"] .kh-header [class*="bg-white/95"]{background:rgba(10,21,48,.97)}
+
+  /* ---------- the site's greys, in the kit's colours ---------- */
+  html[data-look="8bit"] .kh-shell :is(.text-gray-900,.text-gray-800){color:var(--ink)}
+  html[data-look="8bit"] .kh-shell :is(.text-gray-700,.text-gray-600){color:var(--com)}
+  html[data-look="8bit"] .kh-shell :is(.text-gray-500,.text-gray-400,.text-gray-300){color:var(--mut)}
+  html[data-look="8bit"] .kh-shell .text-blue-600{color:var(--unc)}
+  html[data-look="8bit"] .kh-shell .bg-white{background-color:var(--s1)}
+  html[data-look="8bit"] .kh-shell .bg-gray-100{background-color:var(--s2);color:var(--rare)}
+  html[data-look="8bit"] .kh-shell .bg-gray-900{background-color:var(--leg)}
+  html[data-look="8bit"] .kh-shell :is(button,a).bg-gray-900{color:#0a1530;border-color:var(--leg)}
+  html[data-look="8bit"] .kh-shell :is(.border-gray-200,.border-gray-300,.border-b,.border-t){border-color:var(--line)}
+  html[data-look="8bit"] .kh-shell hr.bg-gray-200{background:var(--line)}
+  html[data-look="8bit"] .kh-shell hr.border-dashed{border-color:var(--line)}
+  html[data-look="8bit"] .kh-shell :is(.rounded-full,button.rounded){border-radius:3px}
+  html[data-look="8bit"] .kh-shell :is(main,footer) a:hover{color:var(--leg)}
+
+  /* ---------- titles ---------- */
+  html[data-look="8bit"] .kh-shell :is(.h1,.h2,.h3,.h4,h4){font-family:var(--px);font-weight:700;letter-spacing:0;color:var(--ink)}
+  html[data-look="8bit"] .kh-shell main .h1{text-shadow:3px 3px 0 #050b1c}
+  html[data-look="8bit"] .kh-shell main .h1::after{content:"";display:inline-block;width:.8em;height:.9em;margin-left:.35em;vertical-align:-.08em;background:var(--kh-k-analyst) center bottom/contain no-repeat}
+
+  /* ---------- panels ---------- */
+  html[data-look="8bit"] :is(.kh-paper,.kh-side>div){position:relative;background:var(--s1);border:3px solid var(--line);border-radius:4px;box-shadow:4px 4px 0 #050b1c}
+  html[data-look="8bit"] .kh-paper{padding:clamp(14px,3vw,28px)}
+  html[data-look="8bit"] .kh-side>div{padding:16px}
+  html[data-look="8bit"] .kh-side .note-preview{padding:12px}
+  html[data-look="8bit"] article .kh-paper::after{content:"";position:absolute;right:18px;top:-31px;width:32px;height:30px;background:var(--kh-k-wizard) center bottom/contain no-repeat;pointer-events:none;opacity:0;translate:0 12px;transition:translate .2s steps(4),opacity .2s}
+  html[data-look="8bit"] article.kh-peek .kh-paper::after{opacity:1;translate:0 0}
+
+  /* post cards, with a koala peeking over the top edge */
+  html[data-look="8bit"] article.kh-card{position:relative;margin:0 0 22px;padding:16px;background:var(--s2);border:3px solid var(--line);border-radius:4px;box-shadow:4px 4px 0 #050b1c;transition:translate .15s ease-out,border-color .15s}
+  html[data-look="8bit"] article.kh-card::after{content:"";position:absolute;right:14px;top:-27px;width:32px;height:30px;background:var(--kh-k-wizard) center bottom/contain no-repeat;pointer-events:none;opacity:0;translate:0 12px;transition:translate .2s steps(4),opacity .2s}
+  html[data-look="8bit"] article.kh-card:nth-of-type(3n+2)::after{background-image:var(--kh-k-cyber)}
+  html[data-look="8bit"] article.kh-card:nth-of-type(3n)::after{background-image:var(--kh-k-disguise)}
+  html[data-look="8bit"] article.kh-card:is(:hover,:focus-within,.kh-peek)::after,html[data-look="8bit"] article.kh-card:nth-of-type(4n+1)::after{opacity:1;translate:0 0}
+  html[data-look="8bit"] article.kh-card:focus-within{border-color:var(--leg)}
+  html[data-look="8bit"] article.kh-card .bg-gray-100{background-color:var(--bg)}
+  @media (hover:hover){html[data-look="8bit"] article.kh-card:hover{border-color:var(--leg);translate:0 -3px}}
+
+  /* link previews */
+  html[data-look="8bit"] .kh-shell .note-preview{display:block;background:var(--s2);border:3px solid var(--line);border-radius:4px;color:var(--ink);box-shadow:4px 4px 0 #050b1c}
+  html[data-look="8bit"] .kh-shell .internal-link-container>.note-preview{display:none}
+  html[data-look="8bit"] .kh-shell .internal-link-container>.internal-link:hover+.note-preview{display:block}
+  html[data-look="8bit"] .kh-shell .internal-link{color:var(--unc);background-color:var(--s2)!important}
+
+  /* ---------- post text ---------- */
+  html[data-look="8bit"] .kh-md{color:var(--ink);background:transparent;font-family:var(--rd);font-size:17px;line-height:1.65}
+  html[data-look="8bit"] .kh-md :is(h1,h2,h3,h4,h5,h6){font-family:var(--px);font-weight:700;color:var(--ink);letter-spacing:0;scroll-margin-top:6rem}
+  html[data-look="8bit"] .kh-md :is(h1,h2){border-bottom:3px solid var(--line)}
+  html[data-look="8bit"] .kh-md h6{color:var(--mut)}
+  html[data-look="8bit"] .kh-md a{color:var(--unc)}
+  html[data-look="8bit"] .kh-md a:hover{color:var(--leg)}
+  html[data-look="8bit"] .kh-md blockquote{color:var(--com);border-left:6px solid var(--leg)}
+  html[data-look="8bit"] .kh-md :is(code,tt){background-color:var(--bg);color:var(--ink);border-radius:3px;font-size:85%}
+  html[data-look="8bit"] .kh-md kbd{background:var(--s2);color:var(--ink);border-color:var(--line);box-shadow:none}
+  html[data-look="8bit"] .kh-md hr{background:var(--line);border:0}
+  html[data-look="8bit"] .kh-md pre{border:3px solid var(--line);border-radius:4px}
+  html[data-look="8bit"] .kh-md pre code{background:transparent;font-size:100%}
+  html[data-look="8bit"] .kh-md .shiki,html[data-look="8bit"] .kh-md .shiki span{color:var(--shiki-dark)!important}
+  html[data-look="8bit"] .kh-md .shiki{background-color:#050b1c!important}
+  html[data-look="8bit"] .kh-md .shiki span{background-color:transparent!important}
+  html[data-look="8bit"] .kh-md table tr{background-color:var(--s1);border-top-color:var(--line)}
+  html[data-look="8bit"] .kh-md table tr:nth-child(2n){background-color:var(--s2)}
+  html[data-look="8bit"] .kh-md table :is(th,td){border-color:var(--line)}
+  html[data-look="8bit"] .copy-code-btn{background:var(--s2);color:var(--ink)}
+  html[data-look="8bit"] .copy-code-btn.copied{color:#5fe0c8}
+
+  /* the site's own footer sits under the walking strip */
+  html[data-look="8bit"] .kh-shell>footer>div>div{border-color:var(--line)}
+  html[data-look="8bit"] .kh-shell>footer{padding-bottom:56px} /* room for the wandering koala */
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-look="8bit"] .kh-shell main .h1::after{animation:khblog-hop 1.4s steps(2) infinite}
+}
+@media (prefers-reduced-motion:reduce){html[data-look="8bit"] article{translate:none!important}}
+@keyframes khblog-hop{50%{transform:translateY(-3px)}}
+
+/* printing keeps ink on paper, whichever look is on screen */
+@media print{
+  html:root[data-look="8bit"]{color-scheme:light;background:#fff;--bg:#fff;--ink:#111;--mut:#333;--foreground:#111;--background:#fff}
+  .kh-only{display:none!important}
+}

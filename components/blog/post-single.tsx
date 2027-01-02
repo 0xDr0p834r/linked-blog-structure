@@ -60,7 +60,7 @@ function PostSingle({
               data-sticky-container={true}
             >
               {/* Main content — capped at max-w-3xl so width is consistent regardless of sidebar */}
-              <div className="min-w-0 w-full max-w-3xl">
+              <div className="kh-paper min-w-0 w-full max-w-3xl">
                 {/* Article meta */}
                 {(author || date) && (
                   <PostMeta
@@ -95,7 +95,7 @@ function PostSingle({
 
               {/* Sidebar */}
               <hr className="my-10 border border-dashed lg:hidden" />
-              <aside className="relative lg:block lg:w-72 lg:ml-20 shrink-0">
+              <aside className="kh-side relative lg:block lg:w-72 lg:ml-20 shrink-0">
                 {toc && toc.length > 0 && <Toc items={toc} />}
                 {hasBacklinks ? (
                   <div>
