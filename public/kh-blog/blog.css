@@ -10,16 +10,14 @@ html[data-look="8bit"] .kh-only{display:block}
   html[data-look="8bit"] .kh-shell>main{width:100%;max-width:1152px;margin:0 auto}
   html[data-look="8bit"] .kh-theme{display:none} /* light/dark has no meaning in the night sky */
 
-  /* ---------- the small profile card above Popular Posts: avatar and name only ---------- */
-  html[data-look="8bit"] .kh-me{margin-bottom:24px}
-  html[data-look="8bit"] .kh-me:empty{display:none}
-  html[data-look="8bit"] .kh-me .kh{grid-template-columns:minmax(0,1fr);gap:10px;text-align:center}
+  /* ---------- the avatar box above Popular Posts: no panel, no name, the sidebar's full width ---------- */
+  html[data-look="8bit"] .kh-side>div.kh-me{margin-bottom:24px;padding:0;background:none;border:0;box-shadow:none}
+  html[data-look="8bit"] .kh-side>div.kh-me:empty{display:none}
+  html[data-look="8bit"] .kh-me .kh{grid-template-columns:minmax(0,1fr);gap:0}
   html[data-look="8bit"] .kh-me .kh :is(.kh-sc,.kh-art,#scene){flex:none}
-  html[data-look="8bit"] .kh-me .kh .kh-sc{max-width:200px}
-  html[data-look="8bit"] .kh-me .pxbox{border:3px solid var(--line);border-radius:4px}
+  html[data-look="8bit"] .kh-me .pxbox{border:3px solid var(--line);border-radius:4px;box-shadow:4px 4px 0 #050b1c}
   html[data-look="8bit"] .kh-me svg{display:block}
-  html[data-look="8bit"] .kh-me .kh #nm{margin:0;font:700 28px/1.1 var(--px);color:var(--ink)}
-  html[data-look="8bit"] .kh-me .kh :is(.kh-tr,.kh-mood,.kh-bub,.kh-hwrap,.kh-ward){display:none}
+  html[data-look="8bit"] .kh-me .kh :is(.kh-col,.kh-mood,.kh-bub,.kh-hwrap,.kh-ward){display:none}
 
   /* ---------- top bar, menus and search ---------- */
   html[data-look="8bit"] .kh-header{background:rgba(10,21,48,.94);border-bottom:3px solid var(--line);box-shadow:0 3px 0 #050b1c}
