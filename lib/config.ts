@@ -5,7 +5,7 @@ export const BLOG_CONFIG = {
     name: "Kyle",
     picture: "https://avatars.githubusercontent.com/u/55761838?v=4",
     bio: "Software Engineer & Digital Gardener",
-    github: "kylewtho",
+    github: "dropbearofoz",
   },
   navLinks: [
     { name: "About", href: "/about" },
@@ -15,7 +15,7 @@ export const BLOG_CONFIG = {
     { name: "Resume", href: "https://cv.kyleho.net" },
   ],
   footerLinks: [
-    { name: "GitHub", href: "https://github.com/kylewtho" },
+    { name: "GitHub", href: "https://github.com/dropbearofoz" },
     { name: "Mastodon", href: "https://infosec.exchange/@kriegerkh" },
     { name: "LinkedIn", href: "https://linkedin.com/in/kylewtho" },
   ],

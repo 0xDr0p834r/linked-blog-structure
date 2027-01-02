@@ -17,7 +17,7 @@
 Kyle's personal blog and digital garden. Built on Next.js 15 + Tailwind CSS.
 
 **Live URL:** `https://kyleho.net`  
-**Owner:** Kyle (GitHub: `kylewtho`, X: `@kylewtho`)  
+**Owner:** Kyle (GitHub: `dropbearofoz`, X: `@kylewtho`)  
 **Stack:** Next.js 15.5.9 · React 18 · Tailwind CSS 3 · TypeScript · `next-seo`
 
 ---
